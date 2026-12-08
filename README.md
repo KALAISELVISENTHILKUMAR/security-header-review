@@ -1,2 +1,37 @@
-# security-header-review
-Tested, AI-assisted defensive placement practice project.
+# Security Header Review
+
+Review synthetic saved HTTP response headers for three baseline browser protections without fetching a URL. This is an AI-assisted starter with synthetic sample data, not a deployed service.
+
+## Requirements and setup
+
+Python 3.10 or later. No packages, credentials, or setup scripts are needed. Download or clone this repository, then open a terminal in its root. On Windows, use `py -3` if `python3` is unavailable.
+
+## Run the demo
+
+```bash
+python3 audit.py demo.txt
+```
+
+The synthetic demo produces **2 findings** and exits with status `1`. Replace `demo.txt` with your own local file using the same format.
+
+Checks HSTS for a positive `max-age`, `X-Content-Type-Options` for `nosniff`, and an enforcing CSP header for a nonblank value. Header names are case-insensitive. Repeated checked headers are rejected for manual review.
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | Valid input with no findings |
+| 1 | Valid input with findings; see JSON on stdout |
+| 2 | Missing or invalid input; see stderr |
+
+## Tests
+
+```bash
+python3 -m unittest discover -v
+```
+
+## Limits
+
+The input should represent an HTTPS HTML response; the tool cannot verify HTTPS itself. It accepts one saved text block, does not evaluate CSP strength or inheritance, and does not contact or scan any site.
+
+## Practice task
+
+Change one value in the sample, predict the result, and explain the checker’s decision. Add a new test before extending a rule.
