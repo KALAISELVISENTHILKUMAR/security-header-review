@@ -1,0 +1,2 @@
+{"id":"frontend-ok","response":"HTTP/1.1 200 OK\r\nStrict-Transport-Security: max-age=3600\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'\r\n\r\n"}
+{"id":"frontend-review","response":"HTTP/1.1 200 OK\r\nX-Content-Type-Options: nosniff\r\n\r\n"}

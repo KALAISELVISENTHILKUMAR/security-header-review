@@ -35,3 +35,14 @@ The input should represent an HTTPS HTML response; the tool cannot verify HTTPS 
 ## Practice task
 
 Change one value in the sample, predict the result, and explain the checker’s decision. Add a new test before extending a rule.
+
+## Review a local stream of saved responses
+
+An authorized local reverse proxy, test client, or exporter can provide NDJSON on stdin. This program does not make HTTP requests:
+
+```sh
+python3 records.py - < records.ndjson
+python3 -m unittest discover -v
+```
+
+Each input line has a non-sensitive ID and one textual HTTP status/header block ending in a blank line, with no response body. Export only the checked header lines where possible and never include cookies, authorization, or private identifiers. The report prints check names, not raw headers, values, or parse excerpts. It emits one flushed JSON result per record, exits 1 if any needs review, and exits 2 if any is invalid or the stream is empty or exceeds 128 KiB per record / 10,000 records. A malformed record can be followed by valid records; consumers must still check the final code. This checks baseline header syntax/presence, not effective browser security or a site's live posture. AI-assisted; verified against saved fixtures locally.
