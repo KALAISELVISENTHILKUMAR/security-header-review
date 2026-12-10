@@ -1,6 +1,8 @@
 # Security Header Review
 
-Review synthetic saved HTTP response headers for three baseline browser protections without fetching a URL. This is an AI-assisted starter with synthetic sample data, not a deployed service.
+[Open the browser tool](https://kalaiselvisenthilkumar.github.io/security-header-review/). Paste or choose a trusted saved HTTP header block to review HSTS, nosniff, and enforcing CSP. The site never contacts the target or uploads input.
+
+This AI-assisted project reviews saved HTTP response headers for three baseline browser protections. It includes a hosted client-side workbench, a local Python CLI, and synthetic sample data.
 
 ## Requirements and setup
 
@@ -26,6 +28,7 @@ Checks HSTS for a positive `max-age`, `X-Content-Type-Options` for `nosniff`, an
 
 ```bash
 python3 -m unittest discover -v
+node --test test_browser.mjs
 ```
 
 ## Limits
