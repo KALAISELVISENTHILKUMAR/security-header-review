@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><title>Security Header Review</title><link href="./style.css" rel="stylesheet"><script type="module" src="./ui.mjs"></script></head>
+<body><header><div><div class="eyebrow">Web security · Response review</div><h1>Security Header Review</h1></div></header><main>
+<p class="lede">Check three browser protections in a saved HTTPS response. Your input stays in this tab. This tool never connects to the reviewed site.</p>
+<div class="grid"><section class="card" aria-labelledby="input-title"><h2 id="input-title">1. Add a response</h2>
+<p>Use one status line and its headers. Only keep the three headers below. Remove cookies, tokens, and identifying details.</p>
+<label for="response">HTTP status line and headers</label><textarea id="response" spellcheck="false" autocomplete="off" placeholder="HTTP/2 200" aria-describedby="privacy"></textarea>
+<label for="capture">Or choose a text file</label><input id="capture" type="file" accept="text/plain,.txt,.headers" aria-describedby="privacy">
+<small id="privacy">Maximum 128 KiB. File contents are read in your browser only.</small>
+<div class="actions"><button class="primary" id="check">Review headers</button><button id="sample">Load sample</button><button id="clear">Clear</button></div></section>
+<section class="card" aria-labelledby="result-title"><h2 id="result-title">2. Check the results</h2>
+<p class="badge" id="status" role="status" aria-live="polite">Waiting for input</p><ul id="checks" hidden></ul>
+<p class="lede">This checks a positive HSTS max-age, the nosniff value, and whether an enforcing CSP header exists. It cannot verify HTTPS, policy strength, or real browser behavior.</p></section></div>
+</main></body></html>
